@@ -97,6 +97,14 @@ function App() {
               </Protected>
             }
           />
+          <Route
+            path="/dashboard/chat"
+            element={
+              <Protected>
+                <Dashboard type={"chat"} />
+              </Protected>
+            }
+          />
           <Route path="*" element={<Error />} />
         </Routes>
       </Suspense>

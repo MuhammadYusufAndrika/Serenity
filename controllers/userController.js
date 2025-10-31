@@ -30,15 +30,16 @@ const login = async (req, res) => {
     if (!emailPresent) {
       return res.status(400).send("Incorrect credentials");
     }
-    const verifyPass = await bcrypt.compare(
-      req.body.password,
-      emailPresent.password
-    );
+    const verifyPass = await bcrypt.compare(req.body.password, emailPresent.password);
     if (!verifyPass) {
       return res.status(400).send("Incorrect credentials");
     }
     const token = jwt.sign(
-      { userId: emailPresent._id, isAdmin: emailPresent.isAdmin },
+      {
+        userId: emailPresent._id,
+        isAdmin: emailPresent.isAdmin,
+        isDoctor: emailPresent.isDoctor,
+      },
       process.env.JWT_SECRET,
       {
         expiresIn: "2 days",
@@ -71,10 +72,7 @@ const register = async (req, res) => {
 const updateprofile = async (req, res) => {
   try {
     const hashedPass = await bcrypt.hash(req.body.password, 10);
-    const result = await User.findByIdAndUpdate(
-      { _id: req.locals },
-      { ...req.body, password: hashedPass }
-    );
+    const result = await User.findByIdAndUpdate({ _id: req.locals }, { ...req.body, password: hashedPass });
     if (!result) {
       return res.status(500).send("Unable to update user");
     }

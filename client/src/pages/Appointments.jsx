@@ -6,16 +6,19 @@ import fetchData from "../helper/apiCall";
 import { setLoading } from "../redux/reducers/rootSlice";
 import Loading from "../components/Loading";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import jwt_decode from "jwt-decode";
 import axios from "axios";
 import toast from "react-hot-toast";
 import "../styles/user.css";
+import LiveChat from "../components/LiveChat";
 
 const Appointments = () => {
   const [appointments, setAppointments] = useState([]);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { loading } = useSelector((state) => state.root);
-  const { userId } = jwt_decode(localStorage.getItem("token"));
+  const { userId, isDoctor } = jwt_decode(localStorage.getItem("token"));
 
   const getAllAppoint = async (e) => {
     try {
@@ -59,6 +62,29 @@ const Appointments = () => {
     }
   };
 
+  const openChat = (appointment) => {
+    if (isDoctor) {
+      // For counselors, navigate to dashboard chat
+      navigate("/dashboard/chat");
+    } else {
+      // For patients, scroll to bottom and trigger LiveChat
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth",
+      });
+
+      // Add a small delay then trigger LiveChat open
+      setTimeout(() => {
+        const liveChatButton = document.querySelector(".livechat-toggle");
+        if (liveChatButton && !liveChatButton.classList.contains("open")) {
+          liveChatButton.click();
+        }
+      }, 1000);
+
+      toast.success("LiveChat dibuka! Pilih appointment untuk mulai chat.");
+    }
+  };
+
   return (
     <>
       <Navbar />
@@ -82,6 +108,7 @@ const Appointments = () => {
                     <th>Booking Time</th>
                     <th>Status</th>
                     {userId === appointments[0].doctorId?._id ? <th>Action</th> : <></>}
+                    <th>Chat</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -105,6 +132,15 @@ const Appointments = () => {
                         ) : (
                           <></>
                         )}
+                        <td>
+                          {ele?.status === "Completed" || ele?.status === "Pending" ? (
+                            <button className="btn user-btn" onClick={() => openChat(ele)} style={{ backgroundColor: "#10b981", color: "white" }}>
+                              💬 Chat
+                            </button>
+                          ) : (
+                            <span style={{ color: "#6b7280", fontSize: "0.75rem" }}>Chat tersedia setelah appointment dikonfirmasi</span>
+                          )}
+                        </td>
                       </tr>
                     );
                   })}
@@ -116,6 +152,7 @@ const Appointments = () => {
           )}
         </section>
       )}
+      <LiveChat />
       <Footer />
     </>
   );

@@ -5,7 +5,8 @@ import Footer from "../components/Footer";
 import Hero from "../components/Hero";
 import Navbar from "../components/Navbar";
 import HomeCircles from "../components/HomeCircles";
-import Chatbot from "../components/Chatbot";
+import ChatbotSection from "../components/ChatbotSection";
+import LiveChat from "../components/LiveChat";
 
 const Home = () => {
   return (
@@ -14,9 +15,10 @@ const Home = () => {
       <Hero />
       <AboutUs />
       <HomeCircles />
+      <ChatbotSection />
       <Contact />
       <Footer />
-      <Chatbot />
+      <LiveChat />
     </>
   );
 };
