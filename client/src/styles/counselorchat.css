@@ -1,0 +1,539 @@
+@import url(app.css);
+
+/* Counselor Chat Container */
+.counselor-chat-container {
+  width: 100%;
+  height: 100vh;
+  background: var(--secondary-50);
+  display: flex;
+  flex-direction: column;
+}
+
+.no-access {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.no-access h3 {
+  color: var(--secondary-900);
+  margin-bottom: var(--space-2);
+}
+
+.no-access p {
+  color: var(--secondary-600);
+}
+
+/* Chat Layout */
+.chat-layout {
+  display: flex;
+  height: 100vh;
+  background: white;
+  border-radius: var(--radius-xl);
+  margin: var(--space-4);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* Conversations Sidebar */
+.conversations-sidebar {
+  width: 320px;
+  background: var(--secondary-50);
+  border-right: 1px solid var(--secondary-200);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--secondary-200);
+  background: white;
+}
+
+.sidebar-header h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--secondary-900);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.conversation-count {
+  font-size: 0.75rem;
+  color: var(--secondary-500);
+}
+
+.conversations-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+
+.conversations-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.conversations-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.conversations-list::-webkit-scrollbar-thumb {
+  background: var(--secondary-300);
+  border-radius: 2px;
+}
+
+/* Loading and Empty States */
+.loading-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.loading-state span,
+.empty-state span {
+  font-size: 2rem;
+  margin-bottom: var(--space-2);
+}
+
+.loading-state p,
+.empty-state p {
+  color: var(--secondary-600);
+  font-size: 0.875rem;
+}
+
+/* Conversation Item */
+.conversation-item {
+  display: flex;
+  padding: var(--space-3);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: white;
+  border: 1px solid transparent;
+}
+
+.conversation-item:hover {
+  background: var(--blue-50);
+  border-color: var(--blue-200);
+}
+
+.conversation-item.active {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border-color: #10b981;
+}
+
+.conversation-item.active h4,
+.conversation-item.active p,
+.conversation-item.active span {
+  color: white !important;
+}
+
+.conversation-avatar {
+  position: relative;
+  margin-right: var(--space-3);
+}
+
+.conversation-avatar img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.unread-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #ef4444;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+.conversation-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.conversation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-1);
+}
+
+.conversation-header h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--secondary-900);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversation-time {
+  font-size: 0.625rem;
+  color: var(--secondary-500);
+  white-space: nowrap;
+}
+
+.conversation-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.last-message {
+  font-size: 0.75rem;
+  color: var(--secondary-600);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversation-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-indicator {
+  font-size: 0.625rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.status-indicator.active {
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+.status-indicator.closed {
+  background: var(--secondary-100);
+  color: var(--secondary-600);
+}
+
+.appointment-date {
+  font-size: 0.625rem;
+  color: var(--secondary-500);
+}
+
+/* Chat Area */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: white;
+}
+
+/* Chat Header */
+.chat-header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--secondary-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+}
+
+.patient-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.patient-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.patient-details h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--secondary-900);
+  margin: 0;
+}
+
+.appointment-info {
+  font-size: 0.75rem;
+  color: var(--secondary-600);
+}
+
+.chat-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.close-chat-btn {
+  background: var(--red-500);
+  color: white;
+  border: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-chat-btn:hover {
+  background: var(--red-600);
+}
+
+/* Chat Messages */
+.chat-messages {
+  flex: 1;
+  padding: var(--space-4);
+  overflow-y: auto;
+  background: var(--secondary-50);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: var(--secondary-300);
+  border-radius: 3px;
+}
+
+.message {
+  display: flex;
+  margin-bottom: var(--space-2);
+}
+
+.message.patient {
+  justify-content: flex-start;
+}
+
+.message.counselor {
+  justify-content: flex-end;
+}
+
+.message.system {
+  justify-content: center;
+}
+
+.message-content {
+  max-width: 70%;
+}
+
+.message-bubble {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-xl);
+  position: relative;
+}
+
+.message.patient .message-bubble {
+  background: white;
+  border: 1px solid var(--secondary-200);
+  border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-sm);
+}
+
+.message.counselor .message-bubble {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border-radius: var(--radius-xl) var(--radius-xl) var(--radius-sm) var(--radius-xl);
+}
+
+.message.system .message-bubble {
+  background: var(--blue-100);
+  color: var(--blue-700);
+  border: 1px solid var(--blue-200);
+  text-align: center;
+  font-style: italic;
+}
+
+.message-text {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.message-time {
+  font-size: 0.625rem;
+  opacity: 0.7;
+  margin-top: var(--space-1);
+}
+
+.message.counselor .message-time {
+  text-align: right;
+}
+
+/* Chat Input */
+.chat-input {
+  padding: var(--space-4);
+  background: white;
+  border-top: 1px solid var(--secondary-200);
+}
+
+.input-wrapper {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-end;
+}
+
+.input-wrapper textarea {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--secondary-300);
+  border-radius: var(--radius-xl);
+  font-size: 0.875rem;
+  font-family: var(--font-family);
+  resize: none;
+  outline: none;
+  transition: all 0.2s ease;
+  min-height: 44px;
+  max-height: 120px;
+}
+
+.input-wrapper textarea:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.send-btn {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.send-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* No Selection State */
+.no-selection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--secondary-50);
+}
+
+.no-selection-content {
+  text-align: center;
+  padding: var(--space-8);
+}
+
+.no-selection-content span {
+  font-size: 4rem;
+  margin-bottom: var(--space-4);
+  display: block;
+}
+
+.no-selection-content h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--secondary-900);
+  margin-bottom: var(--space-2);
+}
+
+.no-selection-content p {
+  color: var(--secondary-600);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+  .chat-layout {
+    margin: var(--space-2);
+  }
+
+  .conversations-sidebar {
+    width: 280px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .chat-layout {
+    flex-direction: column;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .conversations-sidebar {
+    width: 100%;
+    max-height: 200px;
+    border-right: none;
+    border-bottom: 1px solid var(--secondary-200);
+  }
+
+  .conversations-list {
+    display: flex;
+    overflow-x: auto;
+    padding: var(--space-2);
+  }
+
+  .conversation-item {
+    min-width: 250px;
+    margin-right: var(--space-2);
+    margin-bottom: 0;
+  }
+
+  .chat-header {
+    padding: var(--space-3);
+  }
+
+  .patient-info {
+    gap: var(--space-2);
+  }
+
+  .patient-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .patient-details h3 {
+    font-size: 0.875rem;
+  }
+
+  .appointment-info {
+    font-size: 0.625rem;
+  }
+}

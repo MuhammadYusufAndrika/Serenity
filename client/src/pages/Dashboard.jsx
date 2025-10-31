@@ -4,6 +4,7 @@ import AdminAppointments from "../components/AdminAppointments";
 import AdminDoctors from "../components/AdminDoctors";
 import Sidebar from "../components/Sidebar";
 import Users from "../components/Users";
+import CounselorChat from "../components/CounselorChat";
 
 const Dashboard = (props) => {
   const { type } = props;
@@ -12,7 +13,7 @@ const Dashboard = (props) => {
       <section className="layout-section">
         <div className="layout-container">
           <Sidebar />
-          {type === "users" ? <Users /> : type === "konselor" ? <AdminDoctors /> : type === "applications" ? <AdminApplications /> : type === "appointments" ? <AdminAppointments /> : <></>}
+          {type === "users" ? <Users /> : type === "konselor" ? <AdminDoctors /> : type === "applications" ? <AdminApplications /> : type === "appointments" ? <AdminAppointments /> : type === "chat" ? <CounselorChat /> : <></>}
         </div>
       </section>
     </>
